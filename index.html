@@ -4,12 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Glow Studio | Your Beauty, Your Glow</title>
+    <title>Glow Studio | Luxury Beauty Salon in Nairobi, Kenya</title>
 
     <meta
       name="description"
-      content="Discover luxury beauty treatments, personalized beauty recommendations, nail inspiration and your own beauty journey at Glow Studio."
+      content="Glow Studio is a luxury beauty salon in Nairobi offering nail, skincare and makeup experiences. Explore our services and book your appointment."
     />
+
+    <link
+      rel="canonical"
+      href="https://preciousshalom.github.io/glow-studio-website/"
+    />
+    <meta name="theme-color" content="#8e4d5d" />
+
+    <!-- Link previews (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Glow Studio" />
+    <meta
+      property="og:title"
+      content="Glow Studio | Luxury Beauty Salon in Nairobi, Kenya"
+    />
+    <meta
+      property="og:description"
+      content="Nail, skincare and makeup experiences designed around you. Explore Glow Studio and book your appointment."
+    />
+    <meta
+      property="og:url"
+      content="https://preciousshalom.github.io/glow-studio-website/"
+    />
+    <meta
+      property="og:image"
+      content="https://preciousshalom.github.io/glow-studio-website/images/salon-reception.webp"
+    />
+    <meta property="og:locale" content="en_KE" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,6 +47,56 @@
     <link rel="stylesheet" href="style.css" />
 
     <script src="script.js" defer></script>
+    <!-- Structured data: tells search engines about the business -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BeautySalon",
+        "name": "Glow Studio",
+        "description": "A luxury beauty salon in Nairobi, Kenya offering nail, skincare and makeup experiences.",
+        "url": "https://preciousshalom.github.io/glow-studio-website/",
+        "image": "https://preciousshalom.github.io/glow-studio-website/images/salon-reception.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nairobi",
+          "addressCountry": "KE"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Nairobi"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Glow Studio services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "The Nail Ritual",
+                "description": "Beautiful nails, elegant finishes and personalized designs."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "The Skin Ritual",
+                "description": "Refreshing facial experiences and thoughtful skincare recommendations."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "The Glam Ritual",
+                "description": "Makeup experiences for everyday looks, special occasions and celebrations."
+              }
+            }
+          ]
+        }
+      }
+    </script>
   </head>
 
   <body>
