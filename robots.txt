@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preciousshalom.github.io/glow-studio-website/sitemap.xml
