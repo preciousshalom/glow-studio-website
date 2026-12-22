@@ -357,8 +357,8 @@
             </div>
           </div>
 
-          <a href="#discover" class="primary-button">
-            Meet Your Beauty Assistant
+          <a href="#glow-match" class="primary-button">
+            Take the Glow Match Quiz
           </a>
         </div>
       </section>
@@ -448,6 +448,93 @@
               </a>
             </div>
           </article>
+        </div>
+      </section>
+      <!-- Glow Match quiz -->
+      <section class="match-section" id="glow-match">
+        <div class="section-heading">
+          <p class="eyebrow">FIND YOUR RITUAL</p>
+
+          <h2>Take the <span>Glow Match</span> quiz.</h2>
+
+          <p>
+            Two quick questions to suggest the ritual that suits your mood. It
+            is a simple style quiz, not artificial intelligence.
+          </p>
+        </div>
+
+        <div class="match-card">
+          <form class="match-form" id="match-form">
+            <fieldset class="match-question">
+              <legend>How do you want to feel?</legend>
+
+              <div class="match-options">
+                <label class="match-option">
+                  <input type="radio" name="mood" value="calm" required />
+                  <span>Calm and restored</span>
+                </label>
+
+                <label class="match-option">
+                  <input type="radio" name="mood" value="polished" />
+                  <span>Polished and put together</span>
+                </label>
+
+                <label class="match-option">
+                  <input type="radio" name="mood" value="bold" />
+                  <span>Bold and glamorous</span>
+                </label>
+
+                <label class="match-option">
+                  <input type="radio" name="mood" value="fresh" />
+                  <span>Fresh and natural</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="match-question">
+              <legend>What is the occasion?</legend>
+
+              <div class="match-options">
+                <label class="match-option">
+                  <input
+                    type="radio"
+                    name="occasion"
+                    value="everyday"
+                    required
+                  />
+                  <span>Everyday</span>
+                </label>
+
+                <label class="match-option">
+                  <input type="radio" name="occasion" value="event" />
+                  <span>A special event</span>
+                </label>
+
+                <label class="match-option">
+                  <input type="radio" name="occasion" value="treat" />
+                  <span>A treat for myself</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="primary-button">See my match</button>
+          </form>
+
+          <div class="match-result" id="match-result" tabindex="-1" hidden>
+            <p class="service-category" id="match-category"></p>
+            <h3 id="match-title"></h3>
+            <p id="match-text"></p>
+
+            <div class="match-actions">
+              <a href="#contact" class="primary-button" id="match-book">
+                Go to booking
+              </a>
+
+              <button type="button" class="secondary-button" id="match-reset">
+                Start again
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -242,3 +242,118 @@ if (contactForm) {
     contactForm.reset();
   });
 }
+
+/* 8. GLOW MATCH QUIZ
+   A simple rules-based quiz. Each answer adds points to a service,
+   and the service with the most points is the suggestion. */
+
+const matchForm = document.getElementById("match-form");
+const matchResult = document.getElementById("match-result");
+const matchBook = document.getElementById("match-book");
+const matchReset = document.getElementById("match-reset");
+
+const matchServices = {
+  nails: {
+    category: "NAIL CARE",
+    name: "The Nail Ritual",
+    text: "Polished, personal and finished to the last detail. Choose a design that suits your style, from classic French tips to something new.",
+  },
+  skin: {
+    category: "SKINCARE",
+    name: "The Skin Ritual",
+    text: "A calm, restorative facial experience with skincare suggestions that suit you.",
+  },
+  glam: {
+    category: "MAKEUP",
+    name: "The Glam Ritual",
+    text: "A makeup look made for the moment, whether it is a celebration or simply a day for feeling your best.",
+  },
+};
+
+const moodScores = {
+  calm: { skin: 2 },
+  polished: { nails: 2 },
+  bold: { glam: 2 },
+  fresh: { skin: 1, nails: 1 },
+};
+
+const occasionScores = {
+  everyday: { nails: 1 },
+  event: { glam: 2 },
+  treat: { skin: 2 },
+};
+
+/* If two services tie, the service linked to the mood answer wins. */
+const moodFavourite = {
+  calm: "skin",
+  polished: "nails",
+  bold: "glam",
+  fresh: "nails",
+};
+
+function pickMatch(mood, occasion) {
+  const scores = { nails: 0, skin: 0, glam: 0 };
+
+  [moodScores[mood], occasionScores[occasion]].forEach(function (answer) {
+    Object.keys(answer).forEach(function (service) {
+      scores[service] += answer[service];
+    });
+  });
+
+  const topScore = Math.max(scores.nails, scores.skin, scores.glam);
+
+  const winners = Object.keys(scores).filter(function (service) {
+    return scores[service] === topScore;
+  });
+
+  if (winners.includes(moodFavourite[mood])) {
+    return moodFavourite[mood];
+  }
+
+  return winners[0];
+}
+
+if (matchForm && matchResult && matchBook && matchReset) {
+  matchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const answers = new FormData(matchForm);
+    const mood = answers.get("mood");
+    const occasion = answers.get("occasion");
+
+    if (!moodScores[mood] || !occasionScores[occasion]) return;
+
+    const service = matchServices[pickMatch(mood, occasion)];
+
+    document.getElementById("match-category").textContent = service.category;
+    document.getElementById("match-title").textContent = service.name;
+    document.getElementById("match-text").textContent = service.text;
+
+    if (hasRealWhatsAppNumber()) {
+      matchBook.href = buildWhatsAppLink(
+        "Hello Glow Studio, the Glow Match quiz suggested " +
+          service.name +
+          " for me. I would like to book it.",
+      );
+      matchBook.target = "_blank";
+      matchBook.rel = "noopener noreferrer";
+      matchBook.textContent = "Book on WhatsApp";
+    } else {
+      matchBook.href = "#contact";
+      matchBook.removeAttribute("target");
+      matchBook.removeAttribute("rel");
+      matchBook.textContent = "Go to booking";
+    }
+
+    matchForm.hidden = true;
+    matchResult.hidden = false;
+    matchResult.focus();
+  });
+
+  matchReset.addEventListener("click", function () {
+    matchForm.reset();
+    matchResult.hidden = true;
+    matchForm.hidden = false;
+    matchForm.querySelector("input").focus();
+  });
+}
