@@ -13,7 +13,7 @@
   --blush: #f3d5d3;
   --blush-soft: #f9e6e3;
   --rose: #c4838f;
-  --rose-deep: #8e4d5d;
+  --rose-text: #a4596b;
   --rose-dark: #6f3342;
   --choc: #3a2622;
   --choc-deep: #2b1b18;
@@ -120,7 +120,7 @@ section[id] {
 
 h1 span,
 h2 span {
-  color: var(--rose);
+  color: var(--rose-text);
   font-style: italic;
   font-weight: 500;
 }
@@ -237,7 +237,7 @@ h2 span {
 
 .logo span {
   margin-top: 6px;
-  color: var(--rose);
+  color: var(--rose-text);
   font-family: var(--font-body);
   font-size: 0.58rem;
   font-weight: 500;

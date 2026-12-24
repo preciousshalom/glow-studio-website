@@ -16,6 +16,10 @@
       href="https://preciousshalom.github.io/glow-studio-website/"
     />
     <meta name="theme-color" content="#8e4d5d" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238e4d5d'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EG%3C/text%3E%3C/svg%3E"
+    />
 
     <!-- Link previews (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website" />
@@ -164,6 +168,8 @@
           <img
             src="images/salon-reception.webp"
             alt="Elegant and luxurious Glow Studio salon reception"
+            fetchpriority="high"
+            decoding="async"
           />
 
           <div class="hero-image-label">
@@ -844,12 +850,23 @@
             <form class="contact-form" id="contact-form">
               <label for="contact-name">
                 Your name
-                <input type="text" id="contact-name" name="name" required />
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                />
               </label>
 
               <label for="contact-phone">
                 Phone or WhatsApp number
-                <input type="tel" id="contact-phone" name="phone" />
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  autocomplete="tel"
+                />
               </label>
 
               <label for="contact-service">
