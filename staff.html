@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Staff Reminders | Glow Studio demo</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="staff.css" />
+    <script src="staff.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navbar">
+        <a href="index.html" class="logo"> GLOW <span>STUDIO</span> </a>
+
+        <a href="index.html" class="nav-button"> Back to website </a>
+      </nav>
+    </header>
+
+    <main class="staff-main">
+      <p class="staff-banner">
+        Demonstration page. Use made-up names and numbers only. Bookings are
+        stored in this browser on this device, and this page is not secure
+        enough for real client data.
+      </p>
+
+      <div class="section-heading staff-heading">
+        <p class="eyebrow">FOR THE SALON TEAM</p>
+
+        <h1>Bookings and <span>reminders.</span></h1>
+
+        <p>
+          Add a booking, then send the client a reminder through WhatsApp with
+          one tap.
+        </p>
+      </div>
+
+      <div class="staff-layout">
+        <section class="staff-card" aria-labelledby="add-booking-title">
+          <h2 id="add-booking-title">Add a booking</h2>
+
+          <form class="contact-form" id="booking-form">
+            <label for="client-name">
+              Client name
+              <input
+                type="text"
+                id="client-name"
+                name="name"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label for="client-phone">
+              WhatsApp number
+              <input
+                type="tel"
+                id="client-phone"
+                name="phone"
+                placeholder="0712 345 678"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label for="client-service">
+              Service
+              <select id="client-service" name="service">
+                <option value="The Nail Ritual">The Nail Ritual</option>
+                <option value="The Skin Ritual">The Skin Ritual</option>
+                <option value="The Glam Ritual">The Glam Ritual</option>
+              </select>
+            </label>
+
+            <div class="staff-row">
+              <label for="client-date">
+                Date
+                <input type="date" id="client-date" name="date" required />
+              </label>
+
+              <label for="client-time">
+                Time
+                <input type="time" id="client-time" name="time" required />
+              </label>
+            </div>
+
+            <label class="staff-consent" for="client-consent">
+              <input
+                type="checkbox"
+                id="client-consent"
+                name="consent"
+                required
+              />
+              <span> The client agreed to receive reminders on WhatsApp. </span>
+            </label>
+
+            <button type="submit" class="primary-button">Save booking</button>
+          </form>
+
+          <p class="form-message" id="booking-message" role="status"></p>
+        </section>
+
+        <section class="staff-card" aria-labelledby="upcoming-title">
+          <h2 id="upcoming-title">Upcoming bookings</h2>
+
+          <div class="staff-filters">
+            <button type="button" class="secondary-button" id="filter-all">
+              All
+            </button>
+            <button type="button" class="secondary-button" id="filter-tomorrow">
+              Tomorrow
+            </button>
+          </div>
+
+          <ul class="staff-list" id="booking-list">
+            <li class="staff-empty">No bookings yet. Add one to begin.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
