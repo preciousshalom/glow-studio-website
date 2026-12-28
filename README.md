@@ -109,10 +109,8 @@ No build step is needed. Download or clone the repository and open `index.html` 
 
 ## Image credits
 
-## Image credits
-
 All photographs on this site are AI-generated images created with ChatGPT for this demonstration project. They do not show a real salon, real treatments or real clients. A real client would replace them with their own photography.
 
 ## Author
 
-precious shalom, web developer. Part of a developer portfolio.
+Precious Shalom, web developer. Part of a developer portfolio.
