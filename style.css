@@ -1564,6 +1564,13 @@ h2 span {
   font-size: 0.78rem;
 }
 
+.footer-note {
+  width: min(var(--page-width), 100%);
+  margin: 14px auto 0;
+  color: #b9a5a8;
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
 /* 17. SCROLL REVEAL
    script.js adds .visible when an element enters the screen.
    Only elements given the .reveal class in the HTML are affected. */
