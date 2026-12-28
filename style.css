@@ -1544,6 +1544,11 @@ h2 span {
   transform: translateX(3px);
 }
 
+.footer-column span {
+  color: #b9a5a8;
+  font-size: 0.86rem;
+}
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
